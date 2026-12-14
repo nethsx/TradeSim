@@ -1,0 +1,221 @@
+body {
+    --accent: #366a15;
+    --surface: #ffffffed;
+    --edge: #dce5e2;
+    --muted: #536579;
+    --tint: #eaf5d9;
+    --ink: #182336;
+    --gain: #06764e;
+    --loss: #be324a;
+    --q-primary: #366a15;
+    color: var(--ink);
+    background: radial-gradient(ellipse at 80% 0%, #e6f1d6, transparent 48%), #f4f7fa;
+}
+body.body--dark {
+    --accent: #c6f550;
+    --surface: #09121aed;
+    --edge: #22363e;
+    --muted: #a0afa7;
+    --tint: #253723;
+    --ink: #f6f9f4;
+    --gain: #56dfac;
+    --loss: #ff8996;
+    --q-primary: #a1d548;
+    background: radial-gradient(ellipse at 84% 0%, #0c3036, transparent 46%),
+                radial-gradient(ellipse at 0% 75%, #0d1921, transparent 38%), #060a10;
+    background-attachment: fixed;
+}
+.nicegui-content { padding: 0; gap: 0; }
+.tradesim-workspace { gap: 0; }
+.tradesim-content { padding: clamp(14px,2vw,32px); }
+.desk-view, .market-layout, .market-layout > *, .desk-metric { min-width: 0; }
+.tradesim-sidebar, .q-header, .q-card.login-panel, .tradesim-workspace .q-card {
+    background: var(--surface) !important;
+    border-color: var(--edge) !important;
+    color: var(--ink);
+}
+.body--dark .tradesim-workspace .q-card, .body--dark .login-panel {
+    background: linear-gradient(140deg,#101e28f5,#09121bf7) !important;
+}
+.q-header { backdrop-filter: blur(20px); box-shadow: none; }
+.body--light .q-header, .body--light .q-header .q-card {
+    color:var(--ink) !important;
+    background:var(--surface) !important;
+}
+.body--light .q-header .text-white, .body--light .q-header .text-emerald,
+.body--light .q-header .text-neutral-400 { color:var(--ink) !important; }
+.q-header .clock-controls .q-btn-group .q-btn:first-child {
+    background:#c6f550 !important;
+    color:#17210e !important;
+}
+.body--light .q-header .clock-controls .q-btn-group .q-btn:not(:first-child) { color:white !important; }
+.body--light .tradesim-sidebar .text-neutral-400 { color:var(--muted) !important; }
+.body--light .q-header .clock-controls .q-btn--outline { color:#366a15 !important; }
+.q-header .q-card { color: var(--ink); border-color: var(--edge); box-shadow:none; }
+.q-header .q-btn-group, .q-btn, .q-field__control { border-radius: 10px; }
+.q-btn-group .q-btn { border-radius: 0; }
+.q-btn-group { overflow:hidden; }
+.q-btn:active { transform: scale(.97); }
+.q-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tradesim-sidebar { width: 214px; padding: 16px 12px; }
+.tradesim-nav-button.q-btn { min-height: 44px; font-size: 13px; border-radius: 11px; color: var(--muted); }
+.tradesim-nav-button .q-icon { font-size: 20px; transition: transform .2s; }
+.tradesim-nav-button:hover .q-icon { transform: translateX(3px); }
+.tradesim-nav-button.q-btn.tradesim-nav-active, .quote-row.selected {
+    color: var(--accent); background: var(--tint); border-color: var(--accent);
+}
+.desk-caption, .nav-caption, .plot-caption {
+    font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; color: var(--muted);
+}
+.nav-caption { margin: 16px 12px 8px; }
+.brand-mark.q-icon {
+    background: #c6f550; color:#101805; border-radius: 13px; width:40px; height:40px;
+    font-size: 26px; box-shadow: 0 0 28px #b4ef3a20;
+}
+.brand-name { font-size: 20px; line-height:1.2; font-weight: 800; letter-spacing: -.05em; }
+.desk-title { font-size: clamp(24px,2.2vw,34px); font-weight: 750; letter-spacing: -.05em; line-height: 1.22; }
+.desk-view .q-card { border-radius: 18px; box-shadow: 0 10px 28px -22px #040b1660; }
+.desk-metric.q-card { transition: transform .22s, border-color .22s; gap: 6px; overflow: hidden; }
+.desk-metric .q-icon { color: var(--accent); padding: 7px; background: var(--tint); border-radius: 10px; box-sizing: content-box; }
+.desk-metric .text-2xl { font-family: inherit !important; font-size: clamp(17px,1.55vw,26px); font-variant-numeric:tabular-nums; }
+.desk-metric .row { flex-wrap:wrap; }
+.desk-metric:hover { transform:translateY(-3px); border-color:var(--accent) !important; }
+.desk-metric:first-child { background-image: linear-gradient(120deg,#c6f55016,transparent) !important; }
+.primary-action.q-btn, .login-panel .q-btn.bg-emerald-500, .clock-controls .bg-emerald {
+    background:#c6f550 !important; color:#142008 !important; font-weight:750;
+}
+.primary-action.q-btn:hover, .login-panel .bg-emerald-500:hover { box-shadow: 0 4px 24px #bbee3930; }
+.market-layout { display:grid; width:100%; gap:16px; grid-template-columns:minmax(0,1fr) minmax(310px,33%); }
+.quote-row.q-btn { width:100%; padding:10px; border:1px solid transparent; border-radius:12px; color: var(--ink); }
+.quote-row .q-btn__content { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px; text-align:left; line-height:1.45; }
+.quote-up,.quote-down { font-size:12px; font-weight:700; color:var(--gain); }
+.quote-down { color:var(--loss); }
+.price-wave { width:100%; height:100%; display:block; color:var(--accent); }
+.spark { height:36px; min-width:0; color:var(--gain); }
+.falling { color:var(--loss); }
+.time-tabs .q-btn { font-size:11px; min-width:34px; padding:5px; }
+.q-btn-toggle .q-btn.bg-primary { background:var(--tint) !important; color:var(--accent) !important; }
+.body--light :is(.tradesim-workspace,.q-header,.q-dialog) .text-white:not(.bg-primary,.bg-red,.bg-green) { color:var(--ink) !important; }
+.body--light .text-emerald-400 { color:var(--gain) !important; }
+.body--light .text-rose-400 { color:var(--loss) !important; }
+.trading-table tbody tr:hover { background:var(--tint); }
+.tradesim-login {
+    display:grid; width:100%; min-height:100dvh; grid-template-columns:minmax(0,620px) minmax(340px,410px);
+    align-items:center; justify-content:center; gap:clamp(36px,8vw,140px); padding:5vw;
+    background-image:linear-gradient(#b3ec5610 1px, transparent 1px),linear-gradient(90deg,#b3ec5610 1px, transparent 1px);
+    background-size:64px 64px;
+}
+.login-preview { gap:0; min-width:0; }
+.login-title { font-size:clamp(38px,4.6vw,78px); font-weight:800; letter-spacing:-.065em; line-height:1.14; }
+.login-preview > .row { margin-bottom:clamp(32px,6vh,80px); }
+.accent { color:var(--accent); }
+.login-copy { color:#b6c3b9; font-size:16px; max-width:430px; margin-top:18px; line-height:1.65; }
+.login-plot { margin:36px 0 0; width:100%; height:clamp(140px,24vh,280px); }
+.plot-caption { height:24px; }
+.login-panel.q-card { border:1px solid var(--edge); border-radius:26px; padding:36px; box-shadow:0 36px 100px #0004; }
+.login-panel .q-btn-toggle { width:100%; background:#070b09; padding:4px; border-radius:12px; box-shadow:none; }
+.login-panel .q-btn-toggle .q-btn { flex:1; border-radius:9px; }
+.login-panel .bg-emerald-500 { min-height:48px; }
+@keyframes desk-enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:no-preference) {
+    .enter-view .market-plot { animation: reveal-prices .64s cubic-bezier(.22,1,.36,1) backwards; }
+    .enter-view,.login-preview,.login-panel { animation: desk-enter .34s cubic-bezier(.22,1,.36,1) both; }
+    .login-panel { animation-delay:.1s; }
+    
+    .enter-view .desk-metric:nth-child(2) { animation-delay:.04s; }
+    .enter-view .desk-metric:nth-child(3) { animation-delay:.08s; }
+    .enter-view .desk-metric:nth-child(4) { animation-delay:.12s; }
+}
+@keyframes reveal-prices {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+}
+@media (max-width:1180px) {
+    .clock-controls { order:3; width:100%; justify-content:center; }
+    .market-layout { grid-template-columns:1fr; }
+}
+@media (max-width:900px) {
+    .tradesim-sidebar .tradesim-nav { flex-flow:row nowrap !important; overflow-x:auto; width:100%; gap:4px; }
+    .tradesim-sidebar .tradesim-nav-button { flex:0 0 auto; }
+    .tradesim-sidebar .tradesim-nav-button .q-btn__content { white-space:nowrap; }
+    .tradesim-sidebar { width:100%; min-height:auto; padding:8px; }
+    .tradesim-nav-button.q-btn { width:auto; min-height:38px; }
+    .nav-caption { display:none; }
+    .tradesim-login { grid-template-columns:minmax(0,440px); gap:22px; }
+    .login-plot,.login-copy { display:none; }
+    .login-preview > .row { margin-bottom:20px; }
+    .login-title { font-size:clamp(28px,7vw,39px); }
+}
+@media (max-width:650px) {
+    .q-header { padding:8px; }
+    .q-header .brand-name { font-size:16px; }
+    .q-header .brand-mark { width:32px; height:32px; }
+    .q-header .truncate { display:none; }
+    .q-header .q-btn--round { font-size:11px; }
+    .clock-controls > .q-card { padding:3px 5px; }
+    .clock-controls .q-btn-group .q-btn { padding:4px 6px; }
+    .desk-view .desk-metric { padding:12px; gap:0; }
+    .q-header { position:relative !important; }
+    .q-page-container { padding-top:0 !important; }
+    .clock-controls { gap:6px; }
+    .login-panel.q-card { padding:22px; }
+    .desk-view .q-card { max-width:100%; min-width:0; }
+    .desk-view .q-field { max-width:100%; }
+}
+
+/* The trading floor stays mounted across workspace navigation. */
+.tradesim-content { gap:18px; }
+.desk-scene {
+    position:relative; isolation:isolate; width:100%; display:flex; align-items:center;
+    border-radius:24px; overflow:hidden; min-height:164px;
+    background:radial-gradient(ellipse at 80% 100%,#12505c,transparent 67%),
+               linear-gradient(110deg,#071019,#091e2d);
+    color:#f7fbfb; border:1px solid #24404b;
+}
+.desk-scene .market-stage { position:absolute; inset:0 30px 0 45%; }
+.desk-scene canvas { width:100%; height:100%; display:block; }
+.scene-copy { padding:24px 3%; pointer-events:none; z-index:1; }
+.scene-copy .desk-caption { color:#c6f550; font-size:11px; }
+.scene-copy .desk-title { font-weight:800; letter-spacing:-.055em; font-size:clamp(28px,3vw,46px); }
+.scene-copy .row { font:600 12px 'JetBrains Mono',monospace; color:#accbd2; margin-top:6px; }
+.scene-copy [data-market-close] { color:#fff; font-size:15px; }
+.scene-motion { position:absolute; right:12px; bottom:12px; font-size:16px; padding:7px;
+    border-radius:50%; border:1px solid #ffffff55; background:#070d136e; color:white; cursor:pointer; }
+.scene-motion:hover { background:#c6f550; color:#091219; }
+.scene-progress { position:absolute; bottom:0; height:3px; background:#c6f550; box-shadow:0 0 16px #c6f550; }
+.body--dark .tradesim-workspace .text-neutral-400 { color:#a1b7bf !important; }
+.body--dark .tradesim-workspace .text-emerald-400 { color:#82edbf !important; }
+.body--dark .tradesim-workspace [class*="bg-[#1"], .body--dark .q-dialog .q-card { background-color:#10212b !important; }
+.body--dark .tradesim-nav-active.q-btn { background:linear-gradient(105deg,#b9ff4626,#4edec80b); box-shadow:inset 3px 0 #c6f550; }
+.body--dark .desk-view .q-field--outlined .q-field__control:before { border-color:#40545f; }
+.body--dark .trading-table tr { border-color:#24333e; }
+.trading-table tbody tr:hover { background:#63ddce10; }
+.tradesim-workspace .q-btn { text-transform:none; }
+@media (prefers-reduced-motion:no-preference) {
+    .scene-progress { transition:width .32s ease; }
+    .scene-copy { animation:desk-enter .65s backwards; }
+    .desk-view .q-card { transition: border-color .25s, transform .25s, box-shadow .25s; }
+    .desk-view .q-card:hover { border-color:#41847f !important; box-shadow:0 9px 38px -18px #1ccbbb42; }
+    .tradesim-nav-button { transition:background .2s,color .2s; }
+    .primary-action:hover { box-shadow:0 0 24px #c6f55042; }
+}
+@media(max-width:900px) {
+    .tradesim-workspace { flex-direction:column; }
+    .tradesim-sidebar .mt-auto { display:none; }
+    .tradesim-content { flex:auto; }
+}
+@media(max-width:660px) {
+    .desk-scene { align-items:flex-start; min-height:234px; }
+    .scene-copy { padding:18px; }
+    .desk-scene .market-stage { inset:108px 24px 0 0; }
+    .scene-copy .row { font-size:11px; }
+    .desk-view .grid { min-width:0; max-width:100%; }
+}
+
+.desk-scene .scene-motion { font-family:'Material Icons' !important; font-size:16px; line-height:1; }
+.body--dark .tradesim-workspace .q-btn-toggle .bg-primary { background:#c6f550 !important; color:#102010 !important; }
+.body--dark .tradesim-workspace .q-btn--flat.text-primary,
+.body--dark .q-header .q-btn--flat.text-primary { color:#95e5e3 !important; }
+@media(min-width:901px) {
+    .tradesim-sidebar .tradesim-nav { position:sticky; top:130px; }
+}

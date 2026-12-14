@@ -1,0 +1,3 @@
+"""
+TradeSim NiceGUI frontend package.
+"""
