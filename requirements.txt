@@ -1,0 +1,6 @@
+pandas
+numpy
+yfinance
+streamlit>=1.50
+plotly
+nicegui>=4.0.0
